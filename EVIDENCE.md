@@ -1,6 +1,6 @@
 # Live AWS Console Verification Evidence (`us-east-1`)
 
-**Cloud Security Architect:** [Ammar Yaser](https://www.linkedin.com/in/ammaryaserabualsoud) • [← Back to Main Architecture README](./README.md) • [Launch 3D WebGL Command Center →](https://ammaryasser263.github.io/aws-enterprise-security-architecture/)
+**Cloud Security Architect:** [LinkedIn](https://www.linkedin.com/in/ammaryaserabualsoud) • [← Back to Main Architecture README](./README.md) • [Launch 3D WebGL Command Center →](https://ammaryasser263.github.io/aws-enterprise-security-architecture/)
 
 This gallery archives **26 curated, OPSEC-sanitized AWS Management Console and live attack-verification screenshots** captured directly from the live `us-east-1` deployment prior to automated teardown (`15/15` verified). All sensitive header tokens (`X-Origin-Verify`) are redacted in compliance with portfolio security hygiene.
 
