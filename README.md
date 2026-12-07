@@ -2,7 +2,7 @@
 
 [![Live Demo](https://img.shields.io/badge/LIVE_DEMO-3D_WEBGL_COMMAND_CENTER-00f0ff?style=for-the-badge)](https://ammaryasser263.github.io/aws-enterprise-security-architecture/)
 [![AWS Region](https://img.shields.io/badge/AWS_REGION-US--EAST--1-ff9900?style=for-the-badge&logo=amazonaws&logoColor=white)](https://ammaryasser263.github.io/aws-enterprise-security-architecture/)
-[![IaC](https://img.shields.io/badge/IAC-AWS_CLOUDFORMATION-8c4fff?style=for-the-badge)](./infrastructure)
+[![IaC](https://img.shields.io/badge/IAC-AWS_CLOUDFORMATION-8c4fff?style=for-the-badge)](./stack_1_core_network_compute_rds_micro_segmentation.yaml)
 [![Console Evidence](https://img.shields.io/badge/CONSOLE_EVIDENCE-26_SCREENSHOTS-3b82f6?style=for-the-badge)](./EVIDENCE.md)
 [![Teardown Audit](https://img.shields.io/badge/TEARDOWN_AUDIT-15%2F15_VERIFIED-22c55e?style=for-the-badge)](./scripts/stage_4_zero_cost_complete_teardown_15_point_audit_script.sh)
 
