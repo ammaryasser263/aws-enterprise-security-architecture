@@ -6,7 +6,7 @@
 [![Console Evidence](https://img.shields.io/badge/CONSOLE_EVIDENCE-26_SCREENSHOTS-3b82f6?style=for-the-badge)](./EVIDENCE.md)
 [![Teardown Audit](https://img.shields.io/badge/TEARDOWN_AUDIT-15%2F15_VERIFIED-22c55e?style=for-the-badge)](./scripts/cleanup_all.sh)
 
-**Cloud Security Architect:** [Ammar Yaser](https://www.linkedin.com/in/ammaryaserabualsoud) • [GitHub](https://github.com/ammaryasser263) • [TryHackMe](https://tryhackme.com/p/ammaryasser263)
+**Cloud Security Architect:** [LinkedIn](https://www.linkedin.com/in/ammaryaserabualsoud) • [GitHub](https://github.com/ammaryasser263) • [TryHackMe](https://tryhackme.com/p/ammaryaser263)
 
 An end-to-end, production-grade Multi-AZ AWS cloud security and SOC architecture provisioned via modular **AWS CloudFormation Infrastructure-as-Code**. Every layer—from global Edge WAFv2 and CloudFront OAC to chained Zero-Trust micro-segmentation, hybrid Transit Gateway/VPN connectivity, AWS Nitro VXLAN Traffic Mirroring, Amazon Athena SQL threat hunting, and a live **zero-downtime Incident Response containment drill (`INC-2026-001`)**—was deployed, attack-tested, and verified with real telemetry in `us-east-1`.
 
