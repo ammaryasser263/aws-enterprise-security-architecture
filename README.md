@@ -140,6 +140,8 @@ LIMIT 15;
 8 packets captured | 10 received by filter | 0 dropped by kernel
 ```
 
+> 📊 **Raw Execution Transcripts & Telemetry:** [`depi_real_telemetry.json`](./data/depi_real_telemetry.json) • [`01_stack1_and_stack2_ids.txt`](./data/logs/01_stack1_and_stack2_ids.txt) • [`02_stack3_partA_soc.txt`](./data/logs/02_stack3_partA_soc.txt) • [`03_stage3_partB_soc_ir.txt`](./data/logs/03_stage3_partB_soc_ir.txt) • [`04_stage3_athena_and_forensics.txt`](./data/logs/04_stage3_athena_and_forensics.txt)
+
 ---
 
 ## Architectural Design Decisions (ADRs)
