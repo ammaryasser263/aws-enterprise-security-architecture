@@ -186,28 +186,30 @@ LIMIT 15;
 
 # 1. Deploy Core Network, Compute, RDS & Micro-Segmentation (us-east-1)
 aws cloudformation deploy --region us-east-1 --stack-name depi-stack1-core \
-  --template-file stack1_core.yaml --capabilities CAPABILITY_NAMED_IAM \
+  --template-file infrastructure/stack_1_core_network_compute_rds_micro_segmentation.yaml \
+  --capabilities CAPABILITY_NAMED_IAM \
   --parameter-overrides DbMasterPassword="<STRONG_DB_PASSWORD>" OriginVerifySecret="<SECRET_HEADER_TOKEN>"
 
 # 2. Deploy Global Edge (WAFv2, CloudFront OAC, Route 53) & Hybrid Connectivity
 aws cloudformation deploy --region us-east-1 --stack-name depi-stack2-edge-hybrid \
-  --template-file stack2_edge_hybrid.yaml \
+  --template-file infrastructure/stack_2_edge_security_cloudfront_oac_wafv2_route_53_hybrid_connectivity.yaml \
   --parameter-overrides VpcId="<VPC_ID>" PrivateAppSubnetA="<SUB_A>" PrivateAppSubnetB="<SUB_B>" \
     PrivateAppRTB="<RTB_ID>" SgClientVpn="<SG_ID>" AlbDnsName="<ALB_DNS>" \
     ClientVpnCertArn="<ACM_CERT_ARN>" OriginVerifySecret="<SECRET_HEADER_TOKEN>"
 
 # 3. Deploy SOC Monitoring (Dual Flow Logs, Nitro VXLAN Mirroring, CW Alarm)
 aws cloudformation deploy --region us-east-1 --stack-name depi-stack3-soc \
-  --template-file stack3_soc.yaml --capabilities CAPABILITY_NAMED_IAM \
+  --template-file infrastructure/stack_3_soc_monitoring_dual_vpc_flow_logs_traffic_mirroring_cloudwatch_alarm.yaml \
+  --capabilities CAPABILITY_NAMED_IAM \
   --parameter-overrides VpcId="<VPC_ID>" AppEniId="<APP_ENI_ID>" SensorEniId="<SENSOR_ENI_ID>"
 
 # 4. Run Automated Edge, Micro-Segmentation, IR Drill & Athena SQL Verification
-bash scripts/verify_stage2.sh
-bash scripts/run_stage3_partB_ir.sh
-bash scripts/run_stage3_partB_athena.sh
+bash scripts/stage_2_edge_security_multi_az_waf_verification_script.sh
+bash scripts/stage_3b_micro_segmentation_vxlan_capture_ir_containment_drill_script.sh
+bash scripts/stage_3b_athena_sql_threat_hunting_telemetry_export_script.sh
 
 # 5. Execute Reverse-Dependency Teardown & 15-Point Resource Audit
-bash scripts/cleanup_all.sh
+bash scripts/stage_4_zero_cost_complete_teardown_15_point_audit_script.sh
 ```
 
 ---
@@ -224,18 +226,26 @@ bash scripts/cleanup_all.sh
 
 ```text
 aws-enterprise-security-architecture/
-├── index.html                        # Full-Screen 3D WebGL Interactive Command Center (GitHub Pages)
-├── architecture-diagram.svg          # High-Resolution Official AWS Vector Architecture Diagram
-├── README.md                         # Architecture documentation, verification matrix & forensic evidence
-├── EVIDENCE.md                       # 26-Screenshot OPSEC-Sanitized AWS Console Verification Gallery
-├── evidence/                         # Optimized HD PNG console evidence (01–26) generated from live run
-├── stack1_core.yaml                  # CloudFormation IaC: Core Multi-AZ VPC, Compute, RDS & Micro-Segmentation
-├── stack2_edge_hybrid.yaml           # CloudFormation IaC: Edge WAFv2, CloudFront OAC, Route 53 & Hybrid TGW/VPN
-├── stack3_soc.yaml                   # CloudFormation IaC: Dual Flow Logs, Nitro VXLAN Mirroring & CW Alarm
+├── index.html                                                                       # Full-Screen 3D WebGL Interactive Command Center (GitHub Pages)
+├── architecture-diagram.svg                                                         # High-Resolution Official AWS Architecture Diagram
+├── README.md                                                                        # Architecture documentation, verification matrix & forensic evidence
+├── EVIDENCE.md                                                                      # 26-Screenshot OPSEC-Sanitized AWS Console Verification Gallery
+├── data/
+│   ├── depi_real_telemetry.json                                                     # Exported sanitized telemetry & live resource IDs
+│   └── logs/
+│       ├── 01_stack1_and_stack2_ids.txt                                             # Stack 1 & Stack 2 live deployment outputs
+│       ├── 02_stack3_partA_soc.txt                                                  # Stack 3 SOC monitoring & Flow Logs setup log
+│       ├── 03_stage3_partB_soc_ir.txt                                               # SSM Micro-Segmentation, VXLAN & INC-2026-001 IR drill output
+│       └── 04_stage3_athena_and_forensics.txt                                       # Amazon Athena SQL threat hunting query outputs
+├── evidence/                                                                        # 26 HD PNG AWS Console screenshots (01–26)
+├── infrastructure/
+│   ├── stack_1_core_network_compute_rds_micro_segmentation.yaml                     # CloudFormation IaC: Core Multi-AZ VPC, Compute, RDS & Micro-Segmentation
+│   ├── stack_2_edge_security_cloudfront_oac_wafv2_route_53_hybrid_connectivity.yaml # CloudFormation IaC: Edge WAFv2, CloudFront OAC, Route 53 & Hybrid TGW/VPN
+│   └── stack_3_soc_monitoring_dual_vpc_flow_logs_traffic_mirroring_cloudwatch_alarm.yaml # CloudFormation IaC: Dual Flow Logs, Nitro VXLAN Mirroring & CW Alarm
 └── scripts/
-    ├── verify_stage2.sh              # Automated Edge, OAC, Multi-AZ & WAF Rate-Limit verification
-    ├── run_stage3_partB_ir.sh        # SSM Micro-Segmentation, VXLAN capture & INC-2026-001 IR drill
-    ├── run_stage3_partB_athena.sh    # Amazon Athena SQL threat hunting & sanitized telemetry export
-    ├── prepare_evidence.py           # Automated PDF screenshot extractor, auto-cropper & OPSEC redactor
-    └── cleanup_all.sh                # Automated reverse-dependency teardown & 15-point audit
+    ├── stage_2_edge_security_multi_az_waf_verification_script.sh                    # Automated Edge, OAC, Multi-AZ & WAF Rate-Limit verification
+    ├── stage_3b_micro_segmentation_vxlan_capture_ir_containment_drill_script.sh     # SSM Micro-Segmentation, VXLAN capture & INC-2026-001 IR drill
+    ├── stage_3b_athena_sql_threat_hunting_telemetry_export_script.sh                # Amazon Athena SQL threat hunting & sanitized telemetry export
+    ├── stage_4_zero_cost_complete_teardown_15_point_audit_script.sh                 # Automated reverse-dependency teardown & 15-point audit
+    └── prepare_evidence.py                                                          # Automated PDF screenshot extractor, auto-cropper & OPSEC redactor
 ```
