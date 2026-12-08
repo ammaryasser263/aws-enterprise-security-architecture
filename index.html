@@ -1252,10 +1252,10 @@ IP (proto TCP (6), length 184)
         <div class="panel-box" style="border-color:rgba(34,197,94,0.4);">
           <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px;">
             <div>
-              <div style="font-size:13px; font-weight:800; color:#86efac;">Automated Lifecycle Teardown Audit (<span class="mono">scripts/cleanup_all.sh</span>)</div>
+              <div style="font-size:13px; font-weight:800; color:#86efac;">Automated Lifecycle Teardown Audit (<span class="mono">scripts/stage_4_zero_cost_complete_teardown_15_point_audit_script.sh</span>)</div>
               <div id="teardown-status" class="mono" style="font-size:11px; color:var(--text-muted);">Reverse-dependency cleanup verified across 15 AWS resource checks in us-east-1.</div>
             </div>
-            <button type="button" class="hud-btn accent-emerald" onclick="runTeardownSim()">▶ Simulate cleanup_all.sh Audit</button>
+            <button type="button" class="hud-btn accent-emerald" onclick="runTeardownSim()">▶ Simulate Stage 4 Teardown Audit</button>
           </div>
           <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(175px, 1fr)); gap:7px;" id="audit-grid"></div>
         </div>
@@ -3216,7 +3216,7 @@ IP (proto TCP (6), length 184)
         if (count >= AUDIT_CHECKS.length) {
           clearInterval(teardownTimer);
           st.textContent = "CLEANUP VERIFIED: 15/15 AWS resource checks confirmed empty in us-east-1.";
-          showToast("cleanup_all.sh Audit Complete — 15/15 Verified");
+          showToast("Stage 4 Teardown Audit Complete — 15/15 Verified");
         }
       }, 130);
     }
