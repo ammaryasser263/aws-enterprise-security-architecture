@@ -4,13 +4,14 @@
 [![AWS Region](https://img.shields.io/badge/AWS_REGION-US--EAST--1-ff9900?style=for-the-badge&logo=amazonaws&logoColor=white)](https://ammaryasser263.github.io/aws-enterprise-security-architecture/)
 [![IaC](https://img.shields.io/badge/IAC-AWS_CLOUDFORMATION-8c4fff?style=for-the-badge)](./infrastructure/stack_1_core_network_compute_rds_micro_segmentation.yaml)
 [![Console Evidence](https://img.shields.io/badge/CONSOLE_EVIDENCE-26_SCREENSHOTS-3b82f6?style=for-the-badge)](./EVIDENCE.md)
+[![Validation Report](https://img.shields.io/badge/WHITEPAPER-29--PAGE_PDF_REPORT-e11d48?style=for-the-badge)](./docs/AWS_Enterprise_Security_SOC_Validation_Report.pdf)
 [![Teardown Audit](https://img.shields.io/badge/TEARDOWN_AUDIT-15%2F15_VERIFIED-22c55e?style=for-the-badge)](./scripts/stage_4_zero_cost_complete_teardown_15_point_audit_script.sh)
 
 **Cloud Security Architect:** [LinkedIn](https://www.linkedin.com/in/ammaryaserabualsoud) • [GitHub](https://github.com/ammaryasser263) • [TryHackMe](https://tryhackme.com/p/ammaryaser263)
 
 An end-to-end, production-grade Multi-AZ AWS cloud security and SOC architecture provisioned via modular **AWS CloudFormation Infrastructure-as-Code**. Every layer—from global Edge WAFv2 and CloudFront OAC to chained Zero-Trust micro-segmentation, hybrid Transit Gateway/VPN connectivity, AWS Nitro VXLAN Traffic Mirroring, Amazon Athena SQL threat hunting, and a live **zero-downtime Incident Response containment drill (`INC-2026-001`)**—was deployed, attack-tested, and verified with real telemetry in `us-east-1`.
 
-👉 [**Launch the Interactive 3D WebGL Command Center**](https://ammaryasser263.github.io/aws-enterprise-security-architecture/) • 📂 [**Browse All 26 Live AWS Console Screenshots (`EVIDENCE.md`)**](./EVIDENCE.md)
+👉 [**Launch the Interactive 3D WebGL Command Center**](https://ammaryasser263.github.io/aws-enterprise-security-architecture/) • 📄 [**Read the Full 29-Page Validation Report (PDF)**](./docs/AWS_Enterprise_Security_SOC_Validation_Report.pdf) • 📂 [**Browse All 26 Live AWS Console Screenshots (`EVIDENCE.md`)**](./EVIDENCE.md)
 
 ---
 
@@ -232,6 +233,8 @@ aws-enterprise-security-architecture/
 ├── architecture-diagram.svg                                                         # High-Resolution Official AWS Architecture Diagram
 ├── README.md                                                                        # Architecture documentation, verification matrix & forensic evidence
 ├── EVIDENCE.md                                                                      # 26-Screenshot OPSEC-Sanitized AWS Console Verification Gallery
+├── docs/
+│   └── AWS_Enterprise_Security_SOC_Validation_Report.pdf                            # Full 29-Page Exhaustive Validation Whitepaper (26 Inline Proofs + 5 SVGs)
 ├── data/
 │   ├── depi_real_telemetry.json                                                     # Exported sanitized telemetry & live resource IDs
 │   └── logs/
